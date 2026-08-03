@@ -8,3 +8,4 @@ cd frontend && npm run dev
 ```
 
 后端测试：`python3 -m unittest discover -s backend/tests -p 'test_*.py'`。
+前端测试：`cd frontend && npm install && npm test`。
