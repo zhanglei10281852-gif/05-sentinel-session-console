@@ -1,8 +1,9 @@
 RULE_VERSION = "2026.08-baseline"
 
+# 匹配在“统一解码（URL + HTML）并转小写”之后进行，因此特征均以解码后的形式给出。
 RULES = (
-    ("sqli", ("union%20select", "union select", "or%201=1", "or 1=1")),
-    ("xss", ("<script", "%3cscript", "onerror=", "javascript:")),
-    ("traversal", ("../", "..%2f", "/etc/passwd", "c:%5cwindows")),
-    ("scanner", ("sqlmap", "nikto", "nmap", "burp", "owasp zap")),
+    ("sqli", ("union select", "or 1=1", "' or '", "; drop table", "sleep(")),
+    ("xss", ("<script", "onerror=", "javascript:", "<img", "onload=")),
+    ("traversal", ("../", "/etc/passwd", "c:\\windows", "..\\")),
+    ("scanner", ("sqlmap", "nikto", "nmap", "burp", "owasp zap", "masscan")),
 )
